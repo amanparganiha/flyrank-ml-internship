@@ -1,0 +1,114 @@
+{
+  "assignment": "ML-08",
+  "month": "2026-03",
+  "feature_window": "2026-03-01..2026-03-15",
+  "label_window": "2026-03-16..2026-03-31",
+  "n_pages": 45809,
+  "heldout_split": "GroupShuffleSplit(test_size=0.25, random_state=42) on client_hash_id",
+  "seed": 42,
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "pandas": "3.0.6",
+    "numpy": "2.2.6"
+  },
+  "selection": {
+    "method": "GroupKFold(5) on training clients; simplest within tolerance of best mean AUC",
+    "tolerance": 0.01,
+    "cv_mean_auc": {
+      "logreg_5": 0.7563,
+      "tree_d3_5": 0.7559,
+      "rf_3": 0.778,
+      "rf_5": 0.7817,
+      "hgb_5": 0.776
+    },
+    "rule_cv_mean_auc": 0.7219,
+    "chosen": "rf_3",
+    "chosen_features": [
+      "impressions_h1",
+      "ctr_h1",
+      "avg_position_h1"
+    ]
+  },
+  "heldout": {
+    "random ordering": {
+      "P@10": 0.9,
+      "P@50": 0.72,
+      "P@100": 0.68,
+      "P@500": 0.684,
+      "P@1,000": 0.704,
+      "P@5,000": 0.6838,
+      "ROC AUC": 0.5055,
+      "avg precision": 0.6758
+    },
+    "ML-07 rule (frozen)": {
+      "P@10": 1.0,
+      "P@50": 1.0,
+      "P@100": 0.99,
+      "P@500": 0.986,
+      "P@1,000": 0.982,
+      "P@5,000": 0.9416,
+      "ROC AUC": 0.7572,
+      "avg precision": 0.8473
+    },
+    "logreg_5": {
+      "P@10": 0.9,
+      "P@50": 0.94,
+      "P@100": 0.94,
+      "P@500": 0.912,
+      "P@1,000": 0.909,
+      "P@5,000": 0.8954,
+      "ROC AUC": 0.7854,
+      "avg precision": 0.8579
+    },
+    "tree_d3_5": {
+      "P@10": 1.0,
+      "P@50": 0.94,
+      "P@100": 0.95,
+      "P@500": 0.906,
+      "P@1,000": 0.893,
+      "P@5,000": 0.8818,
+      "ROC AUC": 0.7728,
+      "avg precision": 0.8374
+    },
+    "rf_3": {
+      "P@10": 1.0,
+      "P@50": 1.0,
+      "P@100": 1.0,
+      "P@500": 0.992,
+      "P@1,000": 0.988,
+      "P@5,000": 0.9474,
+      "ROC AUC": 0.8202,
+      "avg precision": 0.8957
+    },
+    "rf_5": {
+      "P@10": 1.0,
+      "P@50": 1.0,
+      "P@100": 1.0,
+      "P@500": 0.99,
+      "P@1,000": 0.983,
+      "P@5,000": 0.939,
+      "ROC AUC": 0.8159,
+      "avg precision": 0.8927
+    },
+    "hgb_5": {
+      "P@10": 1.0,
+      "P@50": 1.0,
+      "P@100": 0.99,
+      "P@500": 0.99,
+      "P@1,000": 0.988,
+      "P@5,000": 0.944,
+      "ROC AUC": 0.8194,
+      "avg precision": 0.8937
+    }
+  },
+  "base_rate_heldout": 0.6694,
+  "bootstrap_auc_gain": {
+    "median": 0.063,
+    "ci95": [
+      0.0569,
+      0.0738
+    ],
+    "n_resamples": 1000
+  },
+  "clients_where_model_beats_rule": "7/9"
+}
