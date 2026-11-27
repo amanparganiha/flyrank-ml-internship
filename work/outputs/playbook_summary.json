@@ -1,0 +1,72 @@
+{
+  "assignment": "ML-10",
+  "queue_month": "2026-06",
+  "decision_moment": "2026-06-15",
+  "pages": 50856,
+  "actions": {
+    "rewrite_title_meta": {
+      "pages": 12696.0,
+      "mean_probability": 0.8543,
+      "still_under_capturing": 0.8374,
+      "shortfall_clicks_jun16_30": 103115.9687,
+      "median_position": 6.997,
+      "share_of_pages": 0.2496,
+      "share_of_shortfall": 0.6545
+    },
+    "improve_ranking_first": {
+      "pages": 8886.0,
+      "mean_probability": 0.7651,
+      "still_under_capturing": 0.7786,
+      "shortfall_clicks_jun16_30": 25005.5333,
+      "median_position": 16.327,
+      "share_of_pages": 0.1747,
+      "share_of_shortfall": 0.1587
+    },
+    "verify_measurement": {
+      "pages": 7.0,
+      "mean_probability": 0.9549,
+      "still_under_capturing": 0.8571,
+      "shortfall_clicks_jun16_30": 110.3804,
+      "median_position": 8.7145,
+      "share_of_pages": 0.0001,
+      "share_of_shortfall": 0.0007
+    },
+    "monitor": {
+      "pages": 29267.0,
+      "mean_probability": 0.464,
+      "still_under_capturing": 0.4567,
+      "shortfall_clicks_jun16_30": 29314.0167,
+      "median_position": 7.3922,
+      "share_of_pages": 0.5755,
+      "share_of_shortfall": 0.1861
+    }
+  },
+  "triggers": {
+    "top-1k rewrite precision vs base + 0.15": {
+      "value": "0.989 vs 0.758",
+      "fires": false
+    },
+    "max calibration gap (bands >= 500 pages)": {
+      "value": "0.032",
+      "fires": false
+    },
+    "rewrite share March held-out -> June": {
+      "value": "30.4% -> 25.0%",
+      "fires": false
+    },
+    "largest relative tier-line move": {
+      "value": "129%",
+      "fires": true
+    },
+    "new clients in June": {
+      "value": "13",
+      "fires": true
+    }
+  },
+  "figures": [
+    "docs/assets/fig1_rank_bands.png",
+    "docs/assets/fig2_auc_by_size.png",
+    "docs/assets/fig3_calibration.png",
+    "docs/assets/fig4_queues.png"
+  ]
+}
