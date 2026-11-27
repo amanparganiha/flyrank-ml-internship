@@ -1,0 +1,85 @@
+{
+  "assignment": "ML-07",
+  "month": "2026-03",
+  "feature_window": "2026-03-01..2026-03-15",
+  "label_window": "2026-03-16..2026-03-31",
+  "n_pages": 45809,
+  "n_clients": 34,
+  "rule": {
+    "flag": "ctr_h1 / tier_median_ctr_h1 < 1.0",
+    "score": "(tier_median_ctr_h1 - ctr_h1)/100 * impressions_h1",
+    "reason_code": "CTR_BELOW_TIER",
+    "action": "rewrite_title_meta",
+    "inputs": [
+      "impressions_h1",
+      "clicks_h1",
+      "avg_position_h1"
+    ]
+  },
+  "n_flagged": 22900,
+  "signals": {
+    "ctr_vs_tier": {
+      "verdict": "CONFIRMED",
+      "label_rate_by_bucket": {
+        "<0.5x": 0.9246,
+        "0.5-0.8x": 0.8301,
+        "0.8-1.0x": 0.7446,
+        "1.0-1.25x": 0.6603,
+        "1.25-2x": 0.4793,
+        ">=2x": 0.3196
+      },
+      "n_by_bucket": {
+        "<0.5x": 10771,
+        "0.5-0.8x": 7939,
+        "0.8-1.0x": 4190,
+        "1.0-1.25x": 4304,
+        "1.25-2x": 9174,
+        ">=2x": 9431
+      }
+    },
+    "impressions_h1": {
+      "verdict": "MIXED",
+      "label_rate_by_bucket": {
+        "100-199": 0.592,
+        "200-499": 0.634,
+        "500-999": 0.6045,
+        "1k-5k": 0.6795,
+        "5k+": 0.7178
+      },
+      "n_by_bucket": {
+        "100-199": 2956,
+        "200-499": 8418,
+        "500-999": 10220,
+        "1k-5k": 18925,
+        "5k+": 5290
+      }
+    }
+  },
+  "precision_at_k": {
+    "ML-04 held-out clients": {
+      "10": 1.0,
+      "50": 1.0,
+      "100": 0.99,
+      "500": 0.986,
+      "1000": 0.982,
+      "5000": 0.9416
+    },
+    "all pages": {
+      "10": 1.0,
+      "50": 0.98,
+      "100": 0.99,
+      "500": 0.992,
+      "1000": 0.987,
+      "5000": 0.9684
+    }
+  },
+  "base_rate": {
+    "ML-04 held-out clients": 0.6694,
+    "all pages": 0.6532
+  },
+  "roc_auc": {
+    "all pages": 0.7531,
+    "ML-04 held-out clients": 0.7572
+  },
+  "heldout_split": "GroupShuffleSplit(test_size=0.25, random_state=42) on client_hash_id"
+}
