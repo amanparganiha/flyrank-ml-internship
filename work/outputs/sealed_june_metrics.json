@@ -1,0 +1,214 @@
+{
+  "assignment": "ML capstone",
+  "sealed_month": "2026-06",
+  "feature_window": "2026-06-01..2026-06-15",
+  "label_window": "2026-06-16..2026-06-30",
+  "preregistration_sha256": "7a072df8006d43be4ddbe3159841e05bcc69ad71fbd5caf7b3f3dc670acb1f27",
+  "preregistration_written_utc": "2026-11-27T17:22:26Z",
+  "seed": 42,
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "pandas": "3.0.6",
+    "numpy": "2.2.6"
+  },
+  "march_heldout_reference": {
+    "ML-07 rule (frozen)": {
+      "P@100": 0.99,
+      "P@500": 0.986,
+      "P@1,000": 0.982,
+      "P@5,000": 0.9416,
+      "ROC AUC": 0.7572,
+      "top-1k shortfall clicks": 28140.1069,
+      "top-1k page-2+": 405.0,
+      "top-1k near-zero clicks": 20.0
+    },
+    "rf_3 model (frozen)": {
+      "P@100": 1.0,
+      "P@500": 0.992,
+      "P@1,000": 0.988,
+      "P@5,000": 0.9474,
+      "ROC AUC": 0.8202,
+      "top-1k shortfall clicks": 19678.3807,
+      "top-1k page-2+": 64.0,
+      "top-1k near-zero clicks": 3.0
+    },
+    "playbook rewrite queue": {
+      "P@100": 1.0,
+      "P@500": 0.994,
+      "P@1,000": 0.989,
+      "P@5,000": 0.9204,
+      "ROC AUC": null,
+      "top-1k shortfall clicks": 24395.8446,
+      "top-1k page-2+": 0.0,
+      "top-1k near-zero clicks": 0.0
+    }
+  },
+  "results": {
+    "all_june": {
+      "pages": 50856,
+      "clients": 44,
+      "base_rate": 0.60803051753972,
+      "table": {
+        "ML-07 rule (frozen)": {
+          "P@100": 0.97,
+          "P@500": 0.984,
+          "P@1,000": 0.988,
+          "P@5,000": 0.9614,
+          "ROC AUC": 0.7268,
+          "top-1k shortfall clicks": 50880.0233,
+          "top-1k page-2+": 128.0,
+          "top-1k near-zero clicks": 7.0
+        },
+        "rf_3 model (frozen)": {
+          "P@100": 0.98,
+          "P@500": 0.984,
+          "P@1,000": 0.986,
+          "P@5,000": 0.956,
+          "ROC AUC": 0.7638,
+          "top-1k shortfall clicks": 18979.7704,
+          "top-1k page-2+": 1.0,
+          "top-1k near-zero clicks": 1.0
+        },
+        "playbook rewrite queue": {
+          "P@100": 0.97,
+          "P@500": 0.986,
+          "P@1,000": 0.989,
+          "P@5,000": 0.9552,
+          "ROC AUC": null,
+          "top-1k shortfall clicks": 47789.271,
+          "top-1k page-2+": 0.0,
+          "top-1k near-zero clicks": 0.0
+        }
+      },
+      "auc_gain_bootstrap": {
+        "median": 0.0369,
+        "ci95": [
+          0.0266,
+          0.0531
+        ]
+      },
+      "calibration": [
+        {
+          "p": "(0.0, 0.3]",
+          "pages": 5926,
+          "mean_predicted": 0.1993,
+          "observed_rate": 0.1795
+        },
+        {
+          "p": "(0.3, 0.5]",
+          "pages": 9347,
+          "mean_predicted": 0.4061,
+          "observed_rate": 0.4304
+        },
+        {
+          "p": "(0.5, 0.7]",
+          "pages": 15112,
+          "mean_predicted": 0.6078,
+          "observed_rate": 0.6099
+        },
+        {
+          "p": "(0.7, 0.9]",
+          "pages": 14855,
+          "mean_predicted": 0.7919,
+          "observed_rate": 0.7604
+        },
+        {
+          "p": "(0.9, 1.0]",
+          "pages": 5616,
+          "mean_predicted": 0.9448,
+          "observed_rate": 0.9478
+        }
+      ],
+      "hypotheses": {
+        "H1_auc": true,
+        "H2_top_tie": true,
+        "H3_playbook": true,
+        "H4_calibration": true
+      },
+      "playbook_share_of_rule_shortfall_top1k": 0.9393
+    },
+    "heldout_clients_june": {
+      "pages": 20955,
+      "clients": 8,
+      "base_rate": 0.6520162252445717,
+      "table": {
+        "ML-07 rule (frozen)": {
+          "P@100": 0.99,
+          "P@500": 0.99,
+          "P@1,000": 0.989,
+          "P@5,000": 0.9252,
+          "ROC AUC": 0.7376,
+          "top-1k shortfall clicks": 37096.9624,
+          "top-1k page-2+": 181.0,
+          "top-1k near-zero clicks": 4.0
+        },
+        "rf_3 model (frozen)": {
+          "P@100": 0.99,
+          "P@500": 0.988,
+          "P@1,000": 0.985,
+          "P@5,000": 0.909,
+          "ROC AUC": 0.7599,
+          "top-1k shortfall clicks": 24042.4114,
+          "top-1k page-2+": 23.0,
+          "top-1k near-zero clicks": 1.0
+        },
+        "playbook rewrite queue": {
+          "P@100": 1.0,
+          "P@500": 0.994,
+          "P@1,000": 0.986,
+          "P@5,000": 0.8832,
+          "ROC AUC": null,
+          "top-1k shortfall clicks": 34543.9095,
+          "top-1k page-2+": 0.0,
+          "top-1k near-zero clicks": 0.0
+        }
+      },
+      "auc_gain_bootstrap": {
+        "median": 0.0225,
+        "ci95": [
+          0.0083,
+          0.0395
+        ]
+      },
+      "calibration": [
+        {
+          "p": "(0.0, 0.3]",
+          "pages": 1900,
+          "mean_predicted": 0.2053,
+          "observed_rate": 0.22
+        },
+        {
+          "p": "(0.3, 0.5]",
+          "pages": 3621,
+          "mean_predicted": 0.4075,
+          "observed_rate": 0.4485
+        },
+        {
+          "p": "(0.5, 0.7]",
+          "pages": 6141,
+          "mean_predicted": 0.6087,
+          "observed_rate": 0.6362
+        },
+        {
+          "p": "(0.7, 0.9]",
+          "pages": 6568,
+          "mean_predicted": 0.795,
+          "observed_rate": 0.7785
+        },
+        {
+          "p": "(0.9, 1.0]",
+          "pages": 2725,
+          "mean_predicted": 0.9457,
+          "observed_rate": 0.9545
+        }
+      ],
+      "hypotheses": {
+        "H1_auc": true,
+        "H2_top_tie": true,
+        "H3_playbook": true,
+        "H4_calibration": true
+      },
+      "playbook_share_of_rule_shortfall_top1k": 0.9312
+    }
+  }
+}

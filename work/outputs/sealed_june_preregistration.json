@@ -1,0 +1,35 @@
+{
+  "written_utc": "2026-11-27T17:22:26Z",
+  "written_before": "any row of month=2026-06 was read by this project",
+  "purpose": "Freeze everything about the sealed June 2026 test before running it once.",
+  "sealed_month": "2026-06",
+  "source": "fact_content_daily_performance/month=2026-06 (the full partition; same month as the _sample table)",
+  "windows": {
+    "feature": "2026-06-01..2026-06-15",
+    "label": "2026-06-16..2026-06-30 (15 days; March's label window had 16)"
+  },
+  "population": "same ML-04 rule: gsc_data_available IS TRUE rows; >=100 impressions in each half and >=1 click in the feature half",
+  "label": "under_capturing = ctr in Jun 16-30 < median Jun 1-15 CTR of the page's Jun 1-15 position tier (same recipe as ML-04, recomputed inside June)",
+  "frozen_rankers": {
+    "rule": "ML-07 rule, unchanged: flag ctr_h1 < tier median of ctr_h1; score = missing clicks",
+    "model": "ML-08 rf_3: RandomForestClassifier(n_estimators=200, min_samples_leaf=50, random_state=42) on impressions_h1, ctr_h1, avg_position_h1, trained on the 25 March training clients only; not refit",
+    "playbook_rewrite_queue": "pages the rule flags AND avg_position_h1 <= 10 AND NOT (clicks_h1 <= 2 AND impressions_h1 >= 20000) AND model probability >= 0.7, ordered by probability x missing clicks"
+  },
+  "playbook_routing": {
+    "verify_measurement": "rule-flagged AND clicks_h1 <= 2 AND impressions_h1 >= 20000",
+    "improve_ranking_first": "rule-flagged AND avg_position_h1 > 10 (and not verify_measurement)",
+    "rewrite_title_meta": "rule-flagged AND position <= 10 AND not verify_measurement AND probability >= 0.7",
+    "monitor": "everything else"
+  },
+  "evaluation_sets": {
+    "all_june": "every June slice page (out-of-time; includes clients seen in March training)",
+    "heldout_clients_june": "June pages of the 9 ML-04 held-out clients (out-of-time AND out-of-client)"
+  },
+  "hypotheses": {
+    "H1_auc": "model ROC AUC > rule ROC AUC; PASS if the client-bootstrap (1000 resamples, seed 42) 95% lower bound of the difference is > 0, on all_june",
+    "H2_top_tie": "model P@100 and P@1000 are each >= rule's minus 0.02, on all_june (the model does not lose the top of the queue)",
+    "H3_playbook": "playbook rewrite queue top 1000: precision >= rule top-1000 precision minus 0.02 AND Jun 16-30 shortfall clicks >= 80% of the rule's top-1000 shortfall, on all_june",
+    "H4_calibration": "in every predicted-probability band with >= 500 pages, |mean predicted - observed rate| <= 0.05, on all_june"
+  },
+  "reporting_rule": "All four are reported pass or fail as they come out, on both evaluation sets; nothing about the rankers, thresholds or windows is changed after the run."
+}

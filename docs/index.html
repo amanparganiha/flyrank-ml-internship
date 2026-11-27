@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Pages Should Get a Title Rewrite First?</title>
+<meta name="description" content="A pre-registered, client-grouped and time-forward evaluation of a CTR under-capture queue on real, pseudonymized Google Search Console data.">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --text: #191919; --muted: #5c5f66; --border: #e2e4e8;
+    --accent: #257de0; --rule: #f47230; --good: #0a7d2c; --warn: #9a5b00; --code-bg: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141518; --surface: #1d1f23; --text: #ececec; --muted: #a3a7ae; --border: #2e3137;
+      --accent: #5aa2f0; --rule: #f08a55; --good: #4cc46a; --warn: #e0a84a; --code-bg: #24272c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141518; --surface: #1d1f23; --text: #ececec; --muted: #a3a7ae; --border: #2e3137;
+    --accent: #5aa2f0; --rule: #f08a55; --good: #4cc46a; --warn: #e0a84a; --code-bg: #24272c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  header.paper { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+  .kicker { color: var(--muted); font-size: 14px; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.2; margin: 0 0 12px; }
+  .subtitle { color: var(--muted); font-size: 18px; margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .meta a { color: var(--accent); }
+  h2 { font-size: 24px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p, li { max-width: 72ch; }
+  a { color: var(--accent); }
+  .abstract { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .abstract h2 { border: 0; margin: 0 0 6px; padding: 0; font-size: 18px; }
+  .abstract p { margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .stat .n { font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .stat .l { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  figure { margin: 22px 0; }
+  figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  figcaption strong { color: var(--text); }
+  details { margin-top: 8px; font-size: 15px; }
+  summary { cursor: pointer; color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin: 14px 0; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--border); }
+  td.pass { color: var(--good); font-weight: 600; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  .callout { border-left: 4px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 18px 0; }
+  .callout.warn { border-left-color: var(--warn); }
+  .toc { font-size: 15px; columns: 2; column-gap: 28px; padding-left: 18px; }
+  @media (max-width: 560px) { .toc { columns: 1; } body { font-size: 16px; } }
+  footer { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="paper">
+  <p class="kicker">FlyRank ML Internship · Capstone · CTR / Engagement Opportunity Scoring</p>
+  <h1>Which Pages Should Get a Title Rewrite First?</h1>
+  <p class="subtitle">A pre-registered, client-grouped and time-forward test of a CTR under-capture queue on real, pseudonymized Google Search Console data</p>
+  <p class="meta">Aman Parganiha · November 2026 ·
+    <a href="https://github.com/amanparganiha/flyrank-ml-internship">repository</a> ·
+    <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">capstone notebook</a></p>
+</header>
+
+<section class="abstract" aria-labelledby="abstract">
+  <h2 id="abstract">Abstract</h2>
+  <p>Which search-visible pages are getting fewer clicks than their Google position normally earns, and which should an editor fix first? Using pseudonymized Google Search Console data from the FlyRank warehouse, I built one row per page per half-month: features from days 1–15, and a label from day 16 onward that marks a page as <em>under-capturing</em> when its CTR falls below the median CTR of its position tier. A transparent rule (flag below-tier CTR, rank by missing clicks) was compared against a Random Forest on the same three inputs, with client-grouped validation on March 2026 and a pre-registered, run-once test on the sealed June 2026 month. In June the model ranked the whole list better (ROC AUC 0.764 vs 0.727; client-bootstrap gain +0.037, 95% interval +0.027 to +0.053), but it only tied the rule at the top of the queue, and its edge shrank as CTR levels shifted between months. The practical output is a routed action playbook that kept 94% of the rule's at-stake clicks while removing all 135 weak picks from the top 1,000. It is a decision-support queue, not evidence that rewrites cause more clicks.</p>
+</section>
+
+<div class="stats" role="list">
+  <div class="stat" role="listitem"><div class="n">50,856</div><div class="l">pages in the sealed June test, 44 clients</div></div>
+  <div class="stat" role="listitem"><div class="n">4 / 4</div><div class="l">pre-registered hypotheses passed (both test sets)</div></div>
+  <div class="stat" role="listitem"><div class="n">+0.037</div><div class="l">June AUC gain over the rule (was +0.063 in March)</div></div>
+  <div class="stat" role="listitem"><div class="n">94% · 0</div><div class="l">playbook: share of the rule's at-stake clicks kept · weak picks in its top 1,000</div></div>
+</div>
+
+<nav aria-label="Contents">
+  <ol class="toc">
+    <li><a href="#problem">Introduction / problem</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#method">Methodology</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#limits">Limitations &amp; honest framing</a></li>
+    <li><a href="#recs">Ranked recommendations</a></li>
+    <li><a href="#repro">Reproducibility</a></li>
+    <li><a href="#ack">Acknowledgments &amp; data credit</a></li>
+  </ol>
+</nav>
+
+<!-- ================================================================ -->
+<h2 id="problem">1. Introduction: the decision this supports</h2>
+<p>Take one real page from the data. It sits in the top three results on Google and collected about 210,000 impressions in the first half of June, yet only 0.12% of searchers clicked it. Pages at that position usually earn about 0.6%. It is a strong candidate for a better title and description. The difficulty is that there are 50,000 pages to sort, and an editor can open perhaps 200.</p>
+<p>This work builds the queue that decides which 200. The unit is <strong>one page per half-month</strong>. The decision moment is <strong>the 15th</strong>: everything the queue knows comes from days 1–15, and it is judged on what happens from day 16 to month end. For every page the output is a probability, a rank, and <strong>one action with a reason code</strong>.</p>
+<p>The two ways to be wrong cost different things. A false positive spends editor time on a title that was fine. A false negative leaves a page leaking clicks for another two weeks. Because the editor's time is the scarce resource, the queue is judged by <strong>precision at the top (precision@K)</strong>, always printed next to the base rate, and by <strong>ROC AUC</strong> over the whole list.</p>
+<div class="callout"><strong>The tension.</strong> A one-line rule (flag pages whose CTR is below their position tier's median, rank by missing clicks) is already about 98% precise in its top 1,000. Can a model add anything worth its complexity, and does that hold on a month nobody has looked at?</div>
+
+<!-- ================================================================ -->
+<h2 id="data">2. Data</h2>
+<ul>
+  <li><strong>Release:</strong> <code>FlyRank/internship-warehouse</code> on Hugging Face (gated, pseudonymized), build v20260703, panel 2025-01-27 → 2026-06-30.</li>
+  <li><strong>Table:</strong> <code>fact_content_daily_performance</code> (one row per page per day). Only seven columns were read: date, the two pseudonymous IDs (client, page), the Search Console availability flag, impressions, clicks, and summed position.</li>
+  <li><strong>Months:</strong> <strong>March 2026</strong> for all development (45,809 pages, 34 clients). <strong>June 2026</strong>, the panel's last month, was sealed: read once, after the test plan was written down (50,856 pages, 44 clients).</li>
+  <li><strong>Population:</strong> pages with ≥ 100 impressions in each half and ≥ 1 click in the first half, counting only rows where Search Console data is available.</li>
+</ul>
+<h3>What was excluded, and why</h3>
+<ul>
+  <li><strong>Every second-half number as a feature.</strong> It is the label's own window.</li>
+  <li><strong>Analytics (GA4) columns.</strong> They are not this lane's question, and they are available on only about 4% of March rows.</li>
+  <li><strong>Content-snapshot fields</strong> such as last-optimized date. The snapshot was taken after the panel ends, so it can carry information from after the decision moment.</li>
+  <li><strong>The product's own flags and scores.</strong> Learning them would learn the old decision, not the outcome.</li>
+  <li><strong>The query-level table.</strong> Its fixed 90-day window does not line up with half-months.</li>
+  <li><strong>Page age and active days.</strong> They were in the original data contract but showed no predictive value.</li>
+</ul>
+<p>Identifiers are used only to join rows and to split by client. They are never features and never shown. No client names, domains, URLs or search queries appear anywhere in this work.</p>
+
+<!-- ================================================================ -->
+<h2 id="method">3. Methodology</h2>
+<h3>Label (a defined proxy)</h3>
+<p><code>under_capturing = 1</code> when a page's CTR from day 16 to month end is below the <em>median first-half CTR of all slice pages in its position tier</em>. Tiers come from the impression-weighted first-half position: top 3, page 1, positions 11–20, 21–50, beyond 50. The tier lines are recomputed inside each month. This is a stand-in for "this page is leaving clicks on the table", not an observed fact about the page.</p>
+<h3>Baseline: a transparent rule</h3>
+<p>Flag a page if its first-half CTR is below its tier's median, and rank flagged pages by <strong>missing clicks</strong> = (tier median − page CTR) × impressions. There are no fitted weights. The rule was frozen before any model was trained.</p>
+<h3>Model, and how it was chosen</h3>
+<p>Five candidates were fixed in advance, with no hyperparameter search: Logistic Regression, a depth-3 decision tree, a Random Forest on 3 inputs, a Random Forest on 5 inputs, and Gradient Boosting. They were compared by <strong>5-fold cross-validation grouped by client</strong> inside the 25 March training clients. The selection rule was written before any test number existed: <em>take the simplest candidate within 0.01 AUC of the best</em>. It picked a <strong>Random Forest on exactly the rule's three inputs</strong> (first-half impressions, CTR and position; 200 trees, at least 50 pages per leaf, seed 42). Any gain over the rule therefore comes from the method, not from extra data.</p>
+<h3>Validation: three layers, each harder than the last</h3>
+<ol>
+  <li><strong>Grouped CV on training clients:</strong> used only to choose the model.</li>
+  <li><strong>Held-out clients:</strong> 9 March clients the model never saw. Pages of one site share templates and audiences, so a random split would reward memorising sites.</li>
+  <li><strong>A sealed future month:</strong> June 2026. Before any June row was read, the rule, the model (trained on March, never refit), an action-routing playbook, its thresholds and <strong>four pass/fail hypotheses</strong> were written to a pre-registration file. The file's SHA-256 is stored in the committed results.</li>
+</ol>
+<h3>Leakage checks (each one an assert in the notebook)</h3>
+<ul>
+  <li><strong>Timeline:</strong> every feature stops on day 15, and the label starts on day 16.</li>
+  <li><strong>Inputs:</strong> no label-derived or second-half column is among them.</li>
+  <li><strong>A planted leak</strong> (the label's own CTR gap) pushes AUC to 1.000. This proves the test harness can see a leak; the column is then removed.</li>
+  <li><strong>Scramble test:</strong> shuffling every second-half column changes no prediction (beyond 4×10⁻¹⁶ float rounding) and no rule score.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="results">4. Results</h2>
+<h3>Model vs rule on the same pages, labels and metrics</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Ranker</th><th>P@100</th><th>P@1,000</th><th>P@5,000</th><th>ROC AUC</th><th>Shortfall clicks*</th><th>Weak picks**</th></tr></thead>
+  <tbody>
+    <tr><td colspan="7"><strong>March 2026, 9 held-out clients</strong> (23,394 pages, base rate 0.669)</td></tr>
+    <tr><td><span class="swatch" style="background:var(--rule)"></span>Rule</td><td>0.99</td><td>0.982</td><td>0.942</td><td>0.757</td><td>28,140</td><td>425</td></tr>
+    <tr><td><span class="swatch" style="background:var(--accent)"></span>Model</td><td>1.00</td><td>0.988</td><td>0.947</td><td>0.820</td><td>19,678</td><td>67</td></tr>
+    <tr><td colspan="7"><strong>June 2026, sealed, all pages</strong> (50,856 pages, 44 clients, base rate 0.608)</td></tr>
+    <tr><td><span class="swatch" style="background:var(--rule)"></span>Rule</td><td>0.97</td><td>0.988</td><td>0.961</td><td>0.727</td><td>50,880</td><td>135</td></tr>
+    <tr><td><span class="swatch" style="background:var(--accent)"></span>Model</td><td>0.98</td><td>0.986</td><td>0.956</td><td>0.764</td><td>18,980</td><td>2</td></tr>
+    <tr><td>Playbook rewrite queue</td><td>0.97</td><td>0.989</td><td>0.955</td><td>n/a</td><td>47,789</td><td>0</td></tr>
+    <tr><td colspan="7"><strong>June 2026, sealed, held-out clients only</strong> (20,955 pages, 8 clients, base rate 0.652)</td></tr>
+    <tr><td><span class="swatch" style="background:var(--rule)"></span>Rule</td><td>0.99</td><td>0.989</td><td>0.925</td><td>0.738</td><td>37,097</td><td>185</td></tr>
+    <tr><td><span class="swatch" style="background:var(--accent)"></span>Model</td><td>0.99</td><td>0.985</td><td>0.909</td><td>0.760</td><td>24,042</td><td>24</td></tr>
+    <tr><td>Playbook rewrite queue</td><td>1.00</td><td>0.986</td><td>0.883</td><td>n/a</td><td>34,544</td><td>0</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="meta">* In the top 1,000: clicks the top 1,000 pages fell short of their tier line in the second half: how much of the problem the queue puts in front of an editor. ** In the top 1,000: pages on Google page 2 or deeper, or with ≤ 2 clicks on ≥ 20k impressions: picks where a title rewrite is likely the wrong lever.</p>
+
+<h3>The pre-registered verdicts</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Hypothesis (written before June was read)</th><th>June, all</th><th>June, held-out clients</th></tr></thead>
+  <tbody>
+    <tr><td>H1: the model's AUC beats the rule's (client-bootstrap 95% lower bound &gt; 0)</td><td class="pass">PASS +0.037 [+0.027, +0.053]</td><td class="pass">PASS +0.023 [+0.008, +0.040]</td></tr>
+    <tr><td>H2: the model does not lose the top (P@100 and P@1,000 within 0.02 of the rule)</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+    <tr><td>H3: the playbook keeps ≥ 80% of the rule's top-1k shortfall clicks at ≥ its precision − 0.02</td><td class="pass">PASS 94%</td><td class="pass">PASS 93%</td></tr>
+    <tr><td>H4: calibration within 0.05 in every probability band with ≥ 500 pages</td><td class="pass">PASS (max gap 0.03)</td><td class="pass">PASS (max gap 0.04)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <img src="assets/fig1_rank_bands.png" alt="Grouped bars: share of truly under-capturing pages in five rank bands for the rule and the model, in March held-out clients and in sealed June. Both are near 0.96–0.98 in the top 10%. The model is higher in the 40–60% band and lower in the bottom 40%." loading="lazy">
+  <figcaption><strong>Chart 1. The model does not win at the top; it wins in the middle.</strong> In the top 10% the two queues are equally precise. The model's AUC gain comes from the 40–60% band (more true cases) and the bottom 40% (fewer). The rule ties about half of all pages at a score of zero, and the model ranks them. In June the model sits one to two points below the rule across the top 40%: it is not the better top-of-queue picker.
+  <details><summary>Table view</summary>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Rank band</th><th>March rule</th><th>March model</th><th>June rule</th><th>June model</th></tr></thead>
+    <tbody>
+      <tr><td>top 10%</td><td>0.968</td><td>0.975</td><td>0.961</td><td>0.955</td></tr>
+      <tr><td>10–20%</td><td>0.919</td><td>0.933</td><td>0.865</td><td>0.845</td></tr>
+      <tr><td>20–40%</td><td>0.846</td><td>0.843</td><td>0.745</td><td>0.726</td></tr>
+      <tr><td>40–60%</td><td>0.652</td><td>0.734</td><td>0.535</td><td>0.641</td></tr>
+      <tr><td>bottom 40%</td><td>0.453</td><td>0.408</td><td>0.424</td><td>0.387</td></tr>
+    </tbody>
+  </table></div></details></figcaption>
+</figure>
+
+<figure>
+  <img style="max-width:520px" src="assets/fig3_calibration.png" alt="Calibration plot: mean predicted probability against observed share under-capturing for March held-out clients (dotted) and sealed June (solid); both lie close to the diagonal." loading="lazy">
+  <figcaption><strong>Chart 2. The probability means what it says, in both months.</strong> A page given 0.8 is under-capturing about 76–82% of the time. This is what lets the queue be <em>routed</em> by confidence, which the rule's missing-clicks score cannot do.
+  <details><summary>Table view (June, all pages)</summary>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Predicted band</th><th>Pages</th><th>Mean predicted</th><th>Observed</th></tr></thead>
+    <tbody>
+      <tr><td>0.0–0.3</td><td>5,926</td><td>0.199</td><td>0.180</td></tr>
+      <tr><td>0.3–0.5</td><td>9,347</td><td>0.406</td><td>0.430</td></tr>
+      <tr><td>0.5–0.7</td><td>15,112</td><td>0.608</td><td>0.610</td></tr>
+      <tr><td>0.7–0.9</td><td>14,855</td><td>0.792</td><td>0.760</td></tr>
+      <tr><td>0.9–1.0</td><td>5,616</td><td>0.945</td><td>0.948</td></tr>
+    </tbody>
+  </table></div></details></figcaption>
+</figure>
+
+<h3>Where the errors sit</h3>
+<figure>
+  <img src="assets/fig2_auc_by_size.png" alt="Grouped bars of June ROC AUC by first-half impressions bucket for the rule and the model, rising from about 0.5–0.6 for 100–199 impressions to above 0.9 for 5k+ impressions; the share of labels one click from flipping falls from 67% to 3%." loading="lazy">
+  <figcaption><strong>Chart 3. Label noise sets the ceiling.</strong> On pages with 100–199 impressions, 67% of labels would flip with a single click, and AUC is 0.61 (model) / 0.51 (rule). On 5k+ pages only 3% are that fragile, and AUC is 0.93 / 0.91. The model is at least as good as the rule in every bucket and every position tier.
+  <details><summary>Table view (June)</summary>
+  <div class="table-wrap"><table>
+    <thead><tr><th>First-half impressions</th><th>Pages</th><th>One-click-flip share</th><th>Rule AUC</th><th>Model AUC</th></tr></thead>
+    <tbody>
+      <tr><td>100–199</td><td>5,019</td><td>67%</td><td>0.506</td><td>0.611</td></tr>
+      <tr><td>200–499</td><td>13,352</td><td>52%</td><td>0.616</td><td>0.662</td></tr>
+      <tr><td>500–999</td><td>11,298</td><td>34%</td><td>0.698</td><td>0.731</td></tr>
+      <tr><td>1k–5k</td><td>16,785</td><td>16%</td><td>0.801</td><td>0.827</td></tr>
+      <tr><td>5k+</td><td>4,402</td><td>3%</td><td>0.913</td><td>0.931</td></tr>
+    </tbody>
+  </table></div></details></figcaption>
+</figure>
+<ul>
+  <li><strong>Confident errors are regression to the mean</strong>, and the rule makes the same ones. Pages far below their line in the first half sometimes rebound; pages far above sometimes slip just under it. In March, about 39% of confident errors sat within one click of the threshold, against 25% of all pages.</li>
+  <li><strong>The largest June gain is on clients neither method had seen:</strong> on 13 clients new in June, AUC is 0.729 for the model and 0.653 for the rule. The model's edge is not memorised client knowledge.</li>
+  <li><strong>Why the gain shrank.</strong> June's tier lines are much higher than March's (for example, page 3–5 went from 0.19% to 0.43%), and far fewer pages sat in the top 3. The rule recomputes its lines inside every month; the model learned March's absolute CTR levels and was deliberately not refit. This explanation is plausible but <strong>not tested</strong>. The next step is a month-relative feature, checked on another fresh month.</li>
+  <li><strong>What the model leans on:</strong> first-half CTR by far (CTR persistence), then impressions (bigger pages have steadier CTR) and position (which line the page is judged against). Page age and active days add nothing, and gradient boosting adds nothing over the forest.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="limits">5. Limitations &amp; honest framing</h2>
+<ul>
+  <li><strong>A proxy label on short windows.</strong> "Under-capturing" means second-half CTR below the tier median, not "this page is broken". With 15–16-day windows, 26% (March) to 33% (June) of labels would flip with one click.</li>
+  <li><strong>The population peeks at the outcome window.</strong> Pages need ≥ 100 impressions in the second half too. That drops 2.6% (March) and 6.7% (June) of otherwise-eligible pages, most likely those whose visibility collapsed. A live queue would include them, so real-world precision can be lower.</li>
+  <li><strong>No causal claim.</strong> There is no intervention data. Nothing here shows that rewriting a title adds clicks. The queue identifies pages <em>likely to keep under-capturing</em>; whether a rewrite helps needs an experiment.</li>
+  <li><strong>Two months, one shift.</strong> One development month and one sealed month cannot show seasonality or year-long stability. The results are directional.</li>
+  <li><strong>Concentration.</strong> The three largest clients hold 47% of June's pages, and the top of any queue is dominated by a few sites.</li>
+  <li><strong>The calibration pass comes with a caveat.</strong> The 0.05 bar passed in June, but it would have failed on March's held-out clients (lowest band 0.08 off). June's shift helped.</li>
+  <li><strong>Search Console aggregates.</strong> Impressions include SERP features; position is an impression-weighted average; expected CTR ignores query intent and branded searches.</li>
+  <li><strong>This is not a model of Google.</strong> It ranks pages within this portfolio only.</li>
+</ul>
+<div class="callout warn">All findings are <strong>observed</strong> on this data, <strong>measured</strong> against a frozen baseline, and offered as <strong>decision-support</strong>: they say which pages to look at first, not what will happen if you change them.</div>
+
+<!-- ================================================================ -->
+<h2 id="recs">6. Ranked recommendations: the action playbook</h2>
+<p>The finding that matters most is not "the model beats the rule". It is that <strong>routing</strong> pages to the right action fixes the rule's weak picks at almost no cost. Every page the rule flags gets one action and one reason code; the model's probability sets the confidence:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Order</th><th>Action · reason code</th><th>When</th><th>June pages</th><th>Still under-capturing</th><th>Share of shortfall clicks</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>rewrite_title_meta</code> · CTR_BELOW_TIER</td><td>flagged, position ≤ 10, probability ≥ 0.7</td><td>12,696 (25%)</td><td>84%</td><td>65%</td></tr>
+    <tr><td>2</td><td><code>improve_ranking_first</code> · RANK_IS_THE_LEVER</td><td>flagged, position &gt; 10</td><td>8,886 (17%)</td><td>78%</td><td>16%</td></tr>
+    <tr><td>3</td><td><code>verify_measurement</code> · NEAR_ZERO_CLICKS</td><td>flagged, ≤ 2 clicks on ≥ 20k impressions</td><td>7</td><td>86%</td><td>&lt;1%</td></tr>
+    <tr><td>4</td><td><code>monitor</code> · LOW_CONFIDENCE / NOT_FLAGGED</td><td>everything else</td><td>29,267 (58%)</td><td>46% (below the 61% base rate)</td><td>19%</td></tr>
+  </tbody>
+</table>
+</div>
+<figure>
+  <img src="assets/fig4_queues.png" alt="Two horizontal bar charts for the June top 1,000 of each queue. Left: second-half click shortfall, rule 50,880, model 18,980, playbook 47,789. Right: weak picks, rule 135, model 2, playbook 0." loading="lazy">
+  <figcaption><strong>Chart 4. Routing keeps the clicks and drops the weak picks.</strong> In June's top 1,000, the playbook's rewrite queue holds 94% of the rule's at-stake clicks with none of its 135 page-2 or near-zero-click picks. The raw model avoids weak picks too, but it prefers smaller, clearer cases and holds only 37% of the clicks.</figcaption>
+</figure>
+<h3>How an editor would use it tomorrow</h3>
+<ol>
+  <li>Rebuild the queue on the most recent 15 days.</li>
+  <li>Work <code>rewrite_title_meta</code> from the top. In the June queue, 14 of the top 15 were still under-capturing two weeks later. Read each result page against the queries it shows for, rewrite toward intent, and log the change date.</li>
+  <li>Send <code>improve_ranking_first</code> to whoever owns content depth and internal links.</li>
+  <li>Check <code>verify_measurement</code> pages in Search Console before touching them.</li>
+  <li>Leave <code>monitor</code> alone this cycle.</li>
+</ol>
+<p><strong>The no-go list.</strong> Never auto-publish a rewrite. Skip pages edited in the last 30 days: the one miss in June's top 15 jumped from 0.04% to 1.6% CTR, which looks like a change someone had already made. Never read the probability as a promise of clicks. Never use the queue to judge a client or a writer.</p>
+<p><strong>Retrain when:</strong> top-1,000 precision falls below the base rate + 0.15; calibration drifts more than 0.05 in any large band; the rewrite share moves by ±10 points; or a new client joins.</p>
+
+<!-- ================================================================ -->
+<h2 id="repro">7. Reproducibility</h2>
+<p>Everything runs from a fresh clone with a Hugging Face read token for the gated release:</p>
+<pre><code>git clone https://github.com/amanparganiha/flyrank-ml-internship
+cd flyrank-ml-internship &amp;&amp; pip install -r requirements.txt
+export HF_TOKEN=...   # read token, never written in a notebook
+jupyter nbconvert --to notebook --execute --inplace work/notebooks/capstone.ipynb</code></pre>
+<ul>
+  <li><strong>Notebooks:</strong> <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/notebooks/w03_data_contract.ipynb">data contract</a> · <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb">baseline rule</a> · <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/notebooks/w05_model.ipynb">model choice</a> · <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">capstone (sealed test, playbook, figures)</a> · <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/capstone_report.md">capstone report</a></li>
+  <li><strong>Sealed-test receipts:</strong> <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/outputs/sealed_june_preregistration.json">pre-registration</a> (written before June was read) and <a href="https://github.com/amanparganiha/flyrank-ml-internship/blob/main/work/outputs/sealed_june_metrics.json">results</a> (they store the pre-registration's SHA-256). Earlier receipts: <code>baseline_metrics.json</code>, <code>model_metrics.json</code>.</li>
+  <li><strong>Seeds and environment:</strong> seed 42 everywhere; rows sorted by page ID so tie-breaks are fixed. Python 3.13, scikit-learn 1.7.2, pandas 3.0.6, numpy 2.2.6, duckdb 2.0.1. Guard asserts stop a run if any number the text describes ever changes.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="ack">8. Acknowledgments &amp; data credit</h2>
+<p>Built on the FlyRank ML Internship dataset (<a href="https://flyrank.ai">flyrank.ai</a>): the pseudonymized <code>FlyRank/internship-warehouse</code> release, build v20260703. Thanks to the FlyRank ML internship mentors for the lane design, the starter workflow and the review rubric.</p>
+
+<footer>
+  Observed, measured, directional, decision-support. No client-identifying details are published here. ·
+  <a href="https://github.com/amanparganiha/flyrank-ml-internship">Source and notebooks</a>
+</footer>
+</main>
+</body>
+</html>
